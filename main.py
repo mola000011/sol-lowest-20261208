@@ -21,6 +21,7 @@ def main() -> None:
         raise ValueError(f"line length {len(LINE)} is outside 1..180 characters")
 
     payload = LINE.encode("utf-8")
+    assert len(payload) == 166, f"expected exactly 166 UTF-8 bytes, got {len(payload)}"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / "entry.txt"
